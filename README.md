@@ -3,6 +3,8 @@
 [별땅역학연구소](https://www.youtube.com/@별땅역학연구소)의 **순환의 서사** 자산을 한 화면에 편 참조표입니다.
 설치 없이 브라우저에서 바로 볼 수 있습니다.
 
+**→ https://duderggi2.github.io/byulddang-cycle/**
+
 ## 무엇을 보여 주나
 
 60갑자를 **두 축**으로 자릅니다. 하괘가 주체(지지), 상괘가 가면(천간)이므로 —
@@ -45,17 +47,11 @@ icon-maskable-512.png   안드로이드 적응형 아이콘
 .nojekyll               GitHub Pages가 파일을 그대로 내보내게
 ```
 
-```
-git init
-git add .
-git commit -m "별땅역림 순환 도표"
-git branch -M main
-git remote add origin https://github.com/<계정>/byulddang-cycle.git
-git push -u origin main
-```
+GitHub Pages: **Settings → Pages → Source: Deploy from a branch → main / (root)**
+→ https://duderggi2.github.io/byulddang-cycle/
 
-GitHub → **Settings → Pages → Source: Deploy from a branch → main / (root)** 로 두면
-`https://<계정>.github.io/byulddang-cycle/` 에서 열립니다.
+고칠 때는 `sw.js`의 `CACHE` 이름을 `byulddang-cycle-v2`처럼 올려야
+이미 설치한 기기가 새 판을 받습니다.
 
 ## 자료
 
