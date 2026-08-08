@@ -50,7 +50,7 @@ icon-maskable-512.png   안드로이드 적응형 아이콘
 GitHub Pages: **Settings → Pages → Source: Deploy from a branch → main / (root)**
 → https://duderggi2.github.io/byulddang-cycle/
 
-고칠 때는 `sw.js`의 `CACHE` 이름을 `byulddang-cycle-v2`처럼 올려야
+고칠 때는 `sw.js`의 `CACHE` 이름을 한 단계 올려야(`-v2` → `-v3`)
 이미 설치한 기기가 새 판을 받습니다.
 
 ## 자료

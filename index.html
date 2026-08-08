@@ -77,9 +77,9 @@ tr:last-child td{border-bottom:none}
 .ph h3{margin:5px 0 2px;font-size:25px;color:#fff;letter-spacing:-.01em}
 .ph .lay{color:rgba(255,255,255,.94);font-size:14px;font-weight:600}
 .ph .whn{color:rgba(255,255,255,.8);font-size:12px;margin-top:2px}
-.pb{padding:16px 20px 40px;overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch}
+.pb{padding:16px 20px 40px;overflow-y:auto;flex:1;min-height:0;-webkit-overflow-scrolling:touch}
 .pb h4{font-size:11.5px;letter-spacing:.09em;color:#a09a92;margin:17px 0 5px;text-transform:uppercase;font-weight:700}
-.pb h4:first-child{margin-top:0}
+.pbin>h4:first-child{margin-top:0}
 .pb p{margin:0 0 4px;font-size:14.2px}
 .kv{display:grid;grid-template-columns:66px 1fr;gap:3px 10px;font-size:13px;margin:0 0 3px}
 .kv dt{color:var(--mut)}.kv dd{margin:0}
@@ -92,6 +92,23 @@ tr:last-child td{border-bottom:none}
 .gzl{display:flex;gap:5px;flex-wrap:wrap}
 .gzl span{background:#f3efe9;border-radius:6px;padding:3px 8px;font-size:12.5px}
 @media(max-width:520px){.panel{width:100%}.cells{gap:5px}.cell{min-width:104px}}
+/* ── 넓은 화면 — 스크롤 없이 한눈에 ── */
+@media(min-width:1000px){
+ .panel{width:min(920px,94vw)}
+ .pbin{columns:2;column-gap:30px}
+ .pbin>*{break-inside:avoid}
+ .pbin>h4{break-after:avoid}
+ .pb{padding-bottom:22px}
+}
+@media(min-width:1400px){.panel{width:min(1140px,88vw)}}
+@media(min-width:1000px) and (max-height:820px){
+ .ph{padding:12px 20px 10px}
+ .ph .tri{font-size:22px}.ph h3{font-size:21px;margin:3px 0 1px}
+ .pb p,.quote{font-size:13.6px}
+ .pb h4{margin:13px 0 4px}
+ .quote{padding:7px 11px}
+}
+@media(min-width:1000px) and (max-height:700px){.pbin{columns:3;column-gap:22px}}
 </style></head><body><div class="wrap">
 
 <h1>별땅역림 — 주역 순환 도표</h1>
@@ -258,7 +275,7 @@ function open(g){
   $('#play').textContent = v.layer;
   $('#pwhn').textContent = v.when + ' · ' + v.wheel;
   const jump = (x,lab) => `<button data-g="${x}">${lab} ${x}</button>`;
-  $('#pb').innerHTML = `
+  $('#pb').innerHTML = `<div class="pbin">
    <h4>테마</h4><p><b>${esc(v.theme)}</b></p>
    <h4>괘사</h4><div class="quote">${esc(v.gwaesa)}</div>
    <h4>한마디</h4><div class="quote">${esc(v.hanmadi)}</div>
@@ -276,7 +293,8 @@ function open(g){
    </dl>
    <h4>사슬</h4><div class="jb">${jump(v.prev,'앞')}${jump(v.next,'뒤')}${jump(v.dae,'대대')}</div>
    ${v.gz.length ? `<h4>이 괘를 쓰는 간지</h4><div class="gzl">${v.gz.map(x=>'<span>'+x+'</span>').join('')}</div>` : ''}
-   ${v.spine.length ? `<h4>척추 좌표</h4><div class="gzl">${v.spine.map(x=>'<span>'+x+'</span>').join('')}</div>` : ''}`;
+   ${v.spine.length ? `<h4>척추 좌표</h4><div class="gzl">${v.spine.map(x=>'<span>'+x+'</span>').join('')}</div>` : ''}
+   </div>`;
   $('#panel').classList.add('on'); $('#scrim').classList.add('on');
   $('#pb').scrollTop = 0; $('#close').focus();
   history.replaceState(null,'','#'+encodeURIComponent(g));
